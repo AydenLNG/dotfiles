@@ -10,6 +10,7 @@ RICE="$HOME/.config/rice"
 # it open until Enter is pressed. setsid detaches it from this menu script.
 in_terminal() {
     setsid -f kitty --class rice-dialog --title "$2" \
+        -o remember_window_size=no -o initial_window_width=92c -o initial_window_height=30c \
         bash -c "printf '\\e[1m%s\\e[0m\\n\\n' \"\$1\"; $1; echo; read -rp 'Press Enter to close'" _ "$2" \
         >/dev/null 2>&1
 }
@@ -46,10 +47,11 @@ items=(
     "$login_item"
     $'  Keybinds'
     $'  Troubleshooting'
+    $'\uf1b8  Disk cleanup'
     $'  Update system'
 )
 
-choice="$(printf '%s\n' "${items[@]}" | rofi -dmenu -i -p "settings" -theme "$HOME/.config/rice/menu.rasi" -theme-str 'window { width: 420px; } listview { lines: 11; }')" || exit 0
+choice="$(printf '%s\n' "${items[@]}" | rofi -dmenu -i -p "settings" -theme "$HOME/.config/rice/menu.rasi" -theme-str 'window { width: 420px; } listview { lines: 12; }')" || exit 0
 
 case "$choice" in
     *Wallpaper)         "$RICE/wallpaper.sh" pick ;;
@@ -68,5 +70,6 @@ case "$choice" in
     *"Login screen options")  login_options ;;
     *Keybinds)          "$RICE/keybinds.sh" ;;
     *Troubleshooting)   "$RICE/help.sh" ;;
+    *"Disk cleanup")    in_terminal "$RICE/cleanup.sh" "Disk cleanup" ;;
     *"Update system")   in_terminal "sudo pacman -Syu" "Update system" ;;
 esac

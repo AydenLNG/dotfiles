@@ -57,6 +57,7 @@ cliphist                # clipboard history
 hyprlock                # lock screen
 hypridle                # auto lock / sleep (off by default) and lock before sleep
 brightnessctl           # laptop brightness keys and slider
+pacman-contrib          # paccache, used by Settings > Disk cleanup
 
 # ---- terminal widgets ----
 cava                    # audio visualizer, colours follow the wallpaper

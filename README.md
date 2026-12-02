@@ -15,7 +15,7 @@ settings apps, lock screen, login screen and window borders all recolour to matc
 - **Game mode:** one key turns off blur, shadows and animations, silences notifications and pauses a live wallpaper
 - **Colour sync:** `theme-sync.py` reads the wallpaper's colours and recolours every app; open terminals and GTK apps update instantly
 - **Control centre:** click the clock (or `Mod + I`) for a glass panel under the bar: month calendar, now playing, weather, Wi-Fi / Bluetooth / Silence / Auto lock toggles, volume and brightness sliders, battery, auto lock and sleep timers, CPU / GPU / RAM and a Wallpaper button. It only runs while open
-- **Settings list:** the full tools (sound, network, Bluetooth, display, appearance, weather, login screen, keybinds, system updates) from the control centre's Settings button or `Mod + Shift + I`
+- **Settings list:** the full tools (sound, network, Bluetooth, display, appearance, weather, login screen, keybinds, disk cleanup, system updates) from the control centre's Settings button or `Mod + Shift + I`
 - **Auto lock and sleep:** off by default; turn it on and set the timers in the control centre. The screen always locks before the computer sleeps, and game mode pauses the timers
 - **Laptops:** battery in the bar (yellow at 20 %, red at 10 %, low-battery notifications), brightness keys and an on-screen level for volume and brightness. All of it hides itself on a desktop
 - **Bar:** three glass islands. Left: workspaces (and a game mode badge). Centre: clock, Wi-Fi, Bluetooth and volume; click any of them for the control centre. Right: tray, notifications, internet ping (router ping on hover), battery (laptops) and power
@@ -58,7 +58,7 @@ settings menu under Keybinds.
 | File manager | thunar, gvfs, tumbler, ffmpegthumbnailer, file-roller, thunar-archive-plugin |
 | Settings | pavucontrol, network-manager-applet, blueman, nwg-look, nwg-displays |
 | Everyday | firefox, imv, mpv |
-| Utilities | grim, slurp, wl-clipboard, cliphist, hyprlock, hypridle, brightnessctl |
+| Utilities | grim, slurp, wl-clipboard, cliphist, hyprlock, hypridle, brightnessctl, pacman-contrib |
 | Terminal widgets | cava, fastfetch, btop, cmatrix |
 
 Full list with notes: `packages.txt`.
@@ -108,6 +108,7 @@ rice/hub.sh             Mod + I control centre (rice/hub.qml, data from rice/hub
 rice/idle.sh            auto lock / sleep settings (writes hypr/hypridle.conf)
 rice/battery.sh         laptop battery for the bar + low-battery notifications
 rice/osd.sh             on-screen volume / brightness level
+rice/cleanup.sh         Settings > Disk cleanup: package cache, AUR files, thumbnails, trash, logs, orphans
 rice/workspace-cycle.sh Alt + Tab workspace cycling
 rice/reboot-windows.sh  restart into Windows once (grub-reboot); one-time GRUB setup with your OK
 swaync/config.json      notification centre layout
