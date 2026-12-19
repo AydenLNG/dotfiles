@@ -49,9 +49,10 @@ items=(
     $'  Troubleshooting'
     $'\uf1b8  Disk cleanup'
     $'  Update system'
+    $'\uf021  Update rice (dotfiles)'
 )
 
-choice="$(printf '%s\n' "${items[@]}" | rofi -dmenu -i -p "settings" -theme "$HOME/.config/rice/menu.rasi" -theme-str 'window { width: 420px; } listview { lines: 12; }')" || exit 0
+choice="$(printf '%s\n' "${items[@]}" | rofi -dmenu -i -p "settings" -theme "$HOME/.config/rice/menu.rasi" -theme-str 'window { width: 420px; } listview { lines: 13; }')" || exit 0
 
 case "$choice" in
     *Wallpaper)         "$RICE/wallpaper.sh" pick ;;
@@ -71,5 +72,6 @@ case "$choice" in
     *Keybinds)          "$RICE/keybinds.sh" ;;
     *Troubleshooting)   "$RICE/help.sh" ;;
     *"Disk cleanup")    in_terminal "$RICE/cleanup.sh" "Disk cleanup" ;;
-    *"Update system")   in_terminal "sudo pacman -Syu" "Update system" ;;
+    *"Update rice (dotfiles)") in_terminal "$RICE/update-rice.sh" "Update rice" ;;
+    *"Update system")   in_terminal "$RICE/update-system.sh" "Update system" ;;
 esac
